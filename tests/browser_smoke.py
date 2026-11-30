@@ -49,6 +49,13 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.get_by_role("link", name="Explore the historical BBS directory").click()
+                page.locator("#board-search").fill("edmonton 1985")
+                assert page.locator("tbody tr:visible").count() == 1
+                assert "403" in page.locator("tbody tr:visible").inner_text()
+                page.locator("#board-search").fill("commodore 1992")
+                assert "Subliminal Reality" in page.locator("tbody tr:visible").inner_text()
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: published data interaction and mobile layout")
