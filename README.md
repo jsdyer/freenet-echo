@@ -8,6 +8,10 @@ Explore Canada’s early community networks and ISP portals through dated homepa
 Search seven configurable network/portal profiles, then choose two and a year. Start with VCN and Chebucto, or inspect the early Sympatico and Shaw @Home eras. Milestones cite historical sources and link the nearest saved year-edge capture where one exists. Missing source indexes are labelled unavailable, never zero. Enter another historic domain to prepare archive and Domain Biography links locally. Explore earlier dial-up bulletin boards in two dated magazines.
 <!-- /coolcode:guide -->
 
+## Play Yesterday’s Internet
+
+[Play Yesterday’s Internet in FreeNet Echo](https://coolcode.ca/freenet-echo/play/). Pick the earlier of two historical records, then read the dated evidence for both. The game and its verified record selection are maintained in [FunApps](https://github.com/jsdyer/funapps-ca/tree/main/standalone-games/yesterdays-internet). A shared challenge link opens the same game on this site or on FunApps. FreeNet Echo builds the page offline and contacts FunApps in the browser when a visitor opens it.
+
 ## Canadian dial-up boards
 
 [Search the historical BBS directory](https://coolcode.ca/freenet-echo/bbs-directory/). Its selected listing facts come from *80 Micro* (July 1985, printed page 47) and the BC Lower Mainland edition of *The Computer Paper* (March 1992, printed page 61). The page links to the scans at the Color Computer Archive and Computer History Museum. City-level positions refer to named communities; regional listings retain their published scope. There are no current phone numbers or host locations. To expand the edition, verify entries against a dated scan, add its citation in `scripts/bbs.py`, add factual rows to `web/bbs-directory/boards.csv`, and rebuild. The labelled map depicts the five named cities in the 1985 selection and uses public-domain Natural Earth geography.

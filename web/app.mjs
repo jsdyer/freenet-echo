@@ -33,7 +33,23 @@ function render(){
   const tr=el('tr');if(y===year)tr.className='chosen';const td=el('th'),button=el('button',y,'link');button.onclick=()=>{$('year').value=y;render();$('year').focus();};td.append(button);tr.append(td);
   for(const id of pair){const v=captures[id]?.[y],cell=el('td',v?num(v.count):'—');if(v){const bar=el('span',undefined,'bar');bar.style.width=(v.count/max*100)+'%';cell.append(bar);}tr.append(cell);}return tr;
  }));
- const blocks=pair.map(id=>{const net=NETWORKS[id],section=el('section'),ul=el('ul');ul.append(...net.history.map(([d,v,source])=>{const li=el('li',d+' · '+v+' ');li.append(link('Source',source||net.source));const cap=nearestCapture(captures[id],d.slice(0,4));if(cap){li.append(el('br'),link('Nearest indexed year-edge capture · '+displayStamp(cap[0]),archiveLink(cap)));}return li;}));section.append(el('h3',net.name),ul);return section;});
+ const blocks = pair.map(id => {
+  const network = NETWORKS[id], section = el('section'), list = el('ul');
+  const dateCounts = new Map();
+  for (const [date, text, source] of network.history) {
+   const row = el('li', date + ' · ' + text + ' ');
+   const occurrence = (dateCounts.get(date) || 0) + 1;
+   dateCounts.set(date, occurrence);
+   row.id = 'milestone-' + id + '-' + date + (occurrence > 1 ? '-' + occurrence : '');
+   if (row.id === location.hash.slice(1)) row.classList.add('linked-milestone');
+   row.append(link('Source', source || network.source));
+   const capture = nearestCapture(captures[id], date.slice(0, 4));
+   if (capture) row.append(el('br'), link('Nearest indexed year-edge capture · ' + displayStamp(capture[0]), archiveLink(capture)));
+   list.append(row);
+  }
+  section.append(el('h3', network.name), list);
+  return section;
+ });
  $('history').replaceChildren(...blocks);$('scope').textContent=Object.values(NETWORKS).map(n=>n.name+' · '+n.homepages.join(', ')+(n.to_year?' (through '+n.to_year+')':'')).join(' | ')+'. Hostnames with or without www are included.';
  const url=new URL(location.href);for(const id of ['left','right','year'])url.searchParams.set(id,$(id).value);history.replaceState(null,'',url);
 }
@@ -44,7 +60,9 @@ async function start(){
  select('year',years.map(y=>[y,y]));const q=new URLSearchParams(location.search);
  $('left').value=Object.hasOwn(NETWORKS,q.get('left'))?q.get('left'):'halifax';$('right').value=Object.hasOwn(NETWORKS,q.get('right'))?q.get('right'):'vancouver';$('year').value=years.includes(q.get('year'))?q.get('year'):years.includes('2000')?'2000':years.at(-1);
  $('status').textContent=num(s.count)+' indexed captures · '+s.start+' – '+s.end+' · '+s.samples+' homepage text samples · Complete collection refreshed '+s.retrieved;
- for(const id of ['left','right','year'])$(id).onchange=render;render();renderDirectory();$('network-search').oninput=renderDirectory;$('kind').onchange=renderDirectory;
+ for(const id of ['left','right','year'])$(id).onchange=render;render();renderDirectory();
+ if (location.hash.startsWith('#milestone-')) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+ $('network-search').oninput=renderDirectory;$('kind').onchange=renderDirectory;
 }
 start().catch(fail);
 

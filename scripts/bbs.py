@@ -1,5 +1,6 @@
 """Build the dated BBS directory from reviewed historical listings."""
 import csv
+import re
 from html import escape
 
 ISSUES = {
@@ -13,10 +14,15 @@ def render_directory(stage):
     with (folder / "boards.csv").open(encoding="utf-8", newline="") as stream:
         boards = list(csv.DictReader(stream))
     table = []
+    row_ids = set()
     for board in boards:
         date, publication, page, source = ISSUES[board["issue"]]
         name, place, province, code, note = (escape(board[key]) for key in ("name", "place", "province", "code", "note"))
-        table.append(f'<tr><td>{name}</td><td>{place}, {province}</td><td>{code or "—"}</td><td>{note}</td>'
+        row_id = 'bbs-' + re.sub(r'[^a-z0-9]+', '-', f"{board['issue']}-{board['place']}-{board['name']}".lower()).strip('-')
+        if row_id in row_ids:
+            raise ValueError(f'Duplicate listing anchor {row_id}')
+        row_ids.add(row_id)
+        table.append(f'<tr id="{row_id}"><td>{name}</td><td>{place}, {province}</td><td>{code or "—"}</td><td>{note}</td>'
                      f'<td><a href="{source}">{publication}, {date}, p. {page}</a></td></tr>')
     title = "Canadian dial-up bulletin board directories, 1985 and 1992"
     description = "Find early Canadian bulletin boards by city, historic area code or computer. Follow the listings back to the original magazine pages."

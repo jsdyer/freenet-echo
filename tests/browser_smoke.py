@@ -56,6 +56,12 @@ def main():
                 page.locator("#board-search").fill("commodore 1992")
                 assert "Subliminal Reality" in page.locator("tbody tr:visible").inner_text()
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                milestone = f"http://127.0.0.1:{server.server_port}/example-tool/?left=halifax&right=halifax#milestone-halifax-1994-06-16"
+                page.goto(milestone)
+                target = page.locator('#milestone-halifax-1994-06-16.linked-milestone')
+                target.wait_for(state="visible")
+                assert "Chebucto opened to the public" in target.inner_text()
+                assert target.locator("a").first.get_attribute("href").endswith("/Membership/history.html")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: published data interaction and mobile layout")

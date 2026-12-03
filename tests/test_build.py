@@ -31,6 +31,11 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn('<img', page)
         self.assertNotIn('{{', page)
         self.assertIn('href="./style.css"', page)
+        self.assertIn('href="./play/"', page)
+        self.assertTrue((self.root / 'dist/play/index.html').is_file())
+        listings = (self.root / 'dist/bbs-directory/index.html').read_text()
+        self.assertIn('id="bbs-1985-07-vancouver-forum-80"', listings)
+        self.assertIn('id="bbs-1992-03-lower-mainland-spyder-s-web"', listings)
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
 
