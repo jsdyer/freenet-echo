@@ -1,9 +1,108 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canada’s Early Community Networks and ISPs · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canada’s Early Community Networks and ISPs · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=dialup1"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/freenet-echo/">
-</head><body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to explorer</a><header><nav><a href="https://coolcode.ca/">← CoolCode</a><a href="./play/">Play Yesterday’s Internet</a><a href="{{SOURCE_URL}}">Source &amp; guide ↗</a></nav><div class="hero"><p class="over">The lost Canadian web</p><h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p></div></header><main id="main"><p class="meta" role="status" id="status">Loading the source edition…</p>
-<section class="box"><h2>Find a network or portal</h2><div class="controls"><label class="grow">Search the collection<input id="network-search" type="search" placeholder="Try dial-up, Halifax or Sympatico"></label><label>Collection<select id="kind"><option value="">All networks and portals</option><option>Community network</option><option>Commercial ISP / portal</option></select></label></div><p id="directory-count" role="status"></p><div id="directory" class="cols"></div></section><div class="controls"><label class="grow">First network<select id="left"></select></label><label class="grow">Compare with<select id="right"></select></label><label>Archive year<select id="year"></select></label></div>
-<div id="cards" class="cols"></div><section class="box"><h2>Homepage captures by year</h2><p class="quiet">Choose a year to open the records from both networks. Counts include successful HTML captures at the listed homepage addresses.</p><div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div></section>
-<section class="box"><h2>Before the FreeNets</h2><p>Look up dial-up boards printed in Canadian regional listings in 1985 and 1992.</p><a href="./bbs-directory/">Explore the historical BBS directory</a></section>
-<section class="box"><h2>Documented milestones</h2><div id="history"></div></section>
-<section class="box"><h2>Explore another historic domain</h2><p>Prepare links locally. The domain is sent to the selected tool or Internet Archive only when you open its link.</p><form id="other-domain" class="controls"><label class="grow">Domain<input id="host" required maxlength="253" placeholder="example.ca"></label><button>Prepare archive links</button></form><p id="custom-result" role="status"></p></section><details><summary>Which homepages and dates are covered?</summary><p id="scope"></p><p>Internet Archive’s CDX index lists preserved responses. Several captures can have identical content. Each year shows successful HTML captures and the number of distinct content digests. A blank year in a retrieved index means no qualifying response was returned at the selected addresses. A network with no index is labelled unavailable, not zero. Commercial collections have explicit end years so a reused domain does not silently become evidence about its earlier service. A network could have operated under other paths or hostnames.</p><p>For selected captures the tool retrieves the archived HTML, displays its page title, and checks for a short list of service names in its visible text. Missing terms and unavailable text leave the services unverified. Historical milestones link to contemporary or first-party documentation. Nearest capture links select the closest saved year-edge response to January 1 of the milestone year; they do not claim the page was captured on the event date. Old domains are opened through the archive, never as live retired sites.</p><p><a href="https://web.archive.org/">Internet Archive Wayback Machine</a></p></details><noscript>Enable JavaScript to use the explorer. The original source links above remain available.</noscript></main><footer><p><a href="https://coolcode.ca/report/?tool=freenet-echo" referrerpolicy="no-referrer">Report an issue</a></p></footer>
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+<a class="skip" href="#main">Skip to explorer</a>
+<header>
+  <nav aria-label="FreeNet Echo">
+    <a class="back" href="https://coolcode.ca/">← CoolCode</a>
+    <a href="#networks">Networks</a>
+    <a href="#compare">Compare</a>
+    <a href="#milestones">Milestones</a>
+    <a href="./play/">Play Yesterday’s Internet</a>
+    <a class="guide" href="{{SOURCE_URL}}">Source &amp; guide <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M1 11 11 1M2 1h9v9"/></svg></a>
+  </nav>
+  <div class="sky">
+    <div class="mast">
+      <svg class="micro" viewBox="0 0 132 88" shape-rendering="crispEdges" aria-hidden="true">
+        <defs>
+          <pattern id="grille" width="3" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h1v6H0z" fill="#484469"/></pattern>
+          <pattern id="keys" width="4" height="3" patternUnits="userSpaceOnUse"><path d="M0 0h3v2H0z" fill="#777294"/><path d="M0 0h3v1H0z" fill="#fffae5"/></pattern>
+          <pattern id="scan" width="2" height="2" patternUnits="userSpaceOnUse"><path d="M0 0h2v1H0z" fill="#000029" opacity=".16"/></pattern>
+          <path id="spark" d="M0 0h1v3h3v1H1v3H0V4h-3V3h3Z"/>
+        </defs>
+        <g fill="#ffcb69"><use href="#spark" x="9" y="17"/><use href="#spark" x="114" y="33"/></g>
+        <g fill="#89fbea"><use href="#spark" x="101" y="2"/><use href="#spark" x="14" y="49"/></g>
+        <path fill="#060929" d="M10 74h100v4h12v4H89v4H2V80h8Z"/>
+        <path fill="#bdb5d4" d="M83 66h25V46h7v-3h12v-3h3v10h-2v4h-6v2h-6v13h-3v6h-2v-8h3V54h6v-2h6v-3h2v-6h-1v2h-10v3h-7v20H83z"/>
+        <path fill="#aaa3b7" d="M25 6h62v2h3v37h-3v3H25v-3h-2V8h2z"/>
+        <path fill="#777694" d="M77 48V6h9v2h3v36h-2v3z"/>
+        <path fill="#ded9c6" d="M23 6h54v2h2v37h-2v3H23v-3h-2V8h2z"/>
+        <path fill="#fffbe3" d="M23 6h54v2H23v36h-2V8h2Z"/>
+        <path fill="#afa8b5" d="M23 45h52v-2h2V9h2v36h-2v3H23z"/>
+        <path fill="url(#grille)" d="M81 15h7v25h-7Z"/>
+        <path fill="#676482" d="M26 11h47v30H26Z"/>
+        <path fill="#171936" d="M29 12h42v2h2v24h-2v2H29v-2h-2V14h2Z"/>
+        <path fill="#0a494e" d="M31 14h38v2h2v20h-2v2H31v-2h-2V16h2Z"/>
+        <g transform="translate(50 26)" fill="none" stroke="#6df9c4" shape-rendering="geometricPrecision">
+          <circle r="10"/><ellipse rx="5" ry="10"/><path d="M0 -10v20M-10 0h20M-8 -5q8 2 16 0M-8 5q8 -2 16 0"/>
+        </g>
+        <path fill="#71fff0" d="M32 17h5v1h-4v4h-1zM65 34h3v2h-3Z"/>
+        <path fill="url(#scan)" d="M29 14h42v24H29z"/>
+        <path fill="#4b476a" d="M37 48h32v5H37z"/><path fill="#acaab2" d="M37 50h27v3H37zM68 42h7v2h-7z"/>
+        <path fill="#72fe88" d="M72 42h2v2h-2z"/>
+        <path fill="#827c98" d="M19 53h76v14H19Z"/><path fill="#ebe3cd" d="M16 53h68v13H16Z"/>
+        <path fill="#fffbed" d="M16 53h68v2H18v11h-2z"/><path fill="#afa8b5" d="M16 65h68v2H16z"/>
+        <path fill="#34304d" d="M21 67h59v2H21zM51 57h26v5H51zM32 58h10v4H32z"/>
+        <path fill="#fc965f" d="M37 59h4v2h-4Z"/><path fill="#6cfbaa" d="M33 59h3v2h-3Z"/>
+        <path fill="#a99eaa" d="M53 58h19v1H53zM72 60h3v1h-3z"/>
+        <path fill="url(#grille)" d="M21 57h8v6h-8zM87 57h7v6h-7z"/>
+        <path fill="#89809e" d="M17 70h63v2h3v3h2v3h2v6H7v-6h3v-3h3v-3h4z"/>
+        <path fill="#ece5d3" d="M17 70h61v2h2v3h2v3h2v3H7v-3h3v-3h3v-3h4Z"/>
+        <path fill="url(#keys)" d="M17 72h59v3h3v5H13v-4h4Z"/><path fill="#f9f0df" d="M24 78h27v2H24z"/>
+        <path fill="#ada5b9" d="M105 71h9v2h3v4h2v5h-16v-9h2z"/><path fill="#e9e2cd" d="M105 71h8v2h2v4h2v3h-14v-7h2Z"/><path fill="#5a5471" d="M107 71h1v4h6v1h-10v-1h3z"/>
+        <path fill="#73dfce" d="M91 26h3v-1h-3zM96 26h3v-1h-3zM101 25h3v-1h-3zM105 22h2v-2h-2z"/>
+        <path fill="#f89464" d="M107 10h18v12h-18z"/><path fill="#ffe58d" d="M107 10h18v2h-2v2h-3v2h-3v2h-2v-2h-3v-2h-3v-2h-2z"/>
+        <path fill="#ffcf6c" d="M107 22v-2h3v-2h2v-1h2v2h4v-2h2v1h2v2h3v2Z"/>
+      </svg>
+      <h1><span class="sr">{{TITLE}}</span>
+        <svg aria-hidden="true" viewBox="0 0 87 9" shape-rendering="crispEdges">
+          <path fill="#fff9df" d="M0 0h6v1h-6zM0 1h6v1h-6zM0 2h2v1h-2zM0 3h2v1h-2zM0 4h5v1h-5zM0 5h2v1h-2zM0 6h2v1h-2zM0 7h2v1h-2zM0 8h2v1h-2zM7 2h2v1h-2zM10 2h2v1h-2zM7 3h5v1h-5zM7 4h3v1h-3zM7 5h2v1h-2zM7 6h2v1h-2zM7 7h2v1h-2zM7 8h2v1h-2zM14 2h4v1h-4zM13 3h2v1h-2zM17 3h2v1h-2zM13 4h2v1h-2zM17 4h2v1h-2zM13 5h6v1h-6zM13 6h2v1h-2zM13 7h2v1h-2zM17 7h2v1h-2zM14 8h4v1h-4zM21 2h4v1h-4zM20 3h2v1h-2zM24 3h2v1h-2zM20 4h2v1h-2zM24 4h2v1h-2zM20 5h6v1h-6zM20 6h2v1h-2zM20 7h2v1h-2zM24 7h2v1h-2zM21 8h4v1h-4zM27 0h2v1h-2zM32 0h2v1h-2zM27 1h3v1h-3zM32 1h2v1h-2zM27 2h3v1h-3zM32 2h2v1h-2zM27 3h4v1h-4zM32 3h2v1h-2zM27 4h2v1h-2zM30 4h1v1h-1zM32 4h2v1h-2zM27 5h2v1h-2zM30 5h4v1h-4zM27 6h2v1h-2zM31 6h3v1h-3zM27 7h2v1h-2zM31 7h3v1h-3zM27 8h2v1h-2zM32 8h2v1h-2zM36 2h4v1h-4zM35 3h2v1h-2zM39 3h2v1h-2zM35 4h2v1h-2zM39 4h2v1h-2zM35 5h6v1h-6zM35 6h2v1h-2zM35 7h2v1h-2zM39 7h2v1h-2zM36 8h4v1h-4zM43 0h2v1h-2zM43 1h2v1h-2zM42 2h5v1h-5zM43 3h2v1h-2zM43 4h2v1h-2zM43 5h2v1h-2zM43 6h2v1h-2zM43 7h2v1h-2zM46 7h1v1h-1zM44 8h3v1h-3z"/>
+          <path fill="#75f0cc" d="M53 0h6v1h-6zM53 1h2v1h-2zM53 2h2v1h-2zM53 3h2v1h-2zM53 4h5v1h-5zM53 5h2v1h-2zM53 6h2v1h-2zM53 7h2v1h-2zM53 8h6v1h-6zM61 2h4v1h-4zM60 3h2v1h-2zM64 3h2v1h-2zM60 4h2v1h-2zM60 5h2v1h-2zM60 6h2v1h-2zM60 7h2v1h-2zM64 7h2v1h-2zM61 8h4v1h-4zM67 0h2v1h-2zM67 1h2v1h-2zM67 2h2v1h-2zM70 2h2v1h-2zM67 3h3v1h-3zM71 3h2v1h-2zM67 4h2v1h-2zM71 4h2v1h-2zM67 5h2v1h-2zM71 5h2v1h-2zM67 6h2v1h-2zM71 6h2v1h-2zM67 7h2v1h-2zM71 7h2v1h-2zM67 8h2v1h-2zM71 8h2v1h-2zM75 2h4v1h-4zM74 3h2v1h-2zM78 3h2v1h-2zM74 4h2v1h-2zM78 4h2v1h-2zM74 5h2v1h-2zM78 5h2v1h-2zM74 6h2v1h-2zM78 6h2v1h-2zM74 7h2v1h-2zM78 7h2v1h-2zM75 8h4v1h-4z"/>
+          <path fill="#ffbd4b" d="M82 7h5v2h-5Z"/>
+        </svg>
+      </h1>
+      <p class="intro">Compare the early homepages of Canada’s FreeNets and internet providers.</p>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="desktop">
+    <section class="window" id="networks">
+      <h2><span class="folder" aria-hidden="true"></span> Network directory</h2>
+      <div class="search">
+        <label>Search<input id="network-search" aria-label="Search the collection" type="search" placeholder="Try Halifax or VCN"></label>
+        <label>Collection<select id="kind"><option value="">All networks and portals</option><option>Community network</option><option>Commercial ISP / portal</option></select></label>
+      </div>
+      <div class="counter"><p id="directory-count" role="status"></p><button id="disclose" type="button" aria-expanded="true" aria-controls="directory">Show list</button></div>
+      <div id="directory"></div>
+      <p class="meta" role="status" id="status">Loading the source edition…</p>
+    </section>
+    <section class="window compare" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title"><span class="screens" aria-hidden="true"></span> Compare homepages</h2>
+      <div class="controls">
+        <label>First network<select id="left"></select></label>
+        <label>Compare with<select id="right"></select></label>
+        <label>Archive year<select id="year"></select></label>
+      </div>
+      <div class="time" id="time" hidden>
+        <div class="dial">
+          <button type="button" id="earlier" aria-label="Previous archive year">◀</button>
+          <output id="read-year" for="tune"></output>
+          <button type="button" id="later" aria-label="Next archive year">▶</button>
+        </div>
+        <div class="bars">
+          <div id="graph" aria-hidden="true"></div>
+          <input type="range" id="tune" aria-label="Browse archive years" title="Drag to compare capture totals by year" aria-describedby="stats" step="1" min="0">
+          <div class="ticks" aria-hidden="true"><span id="from"></span><span id="to"></span></div>
+        </div>
+        <div class="legend"><span id="stats"></span><span class="hint">Drag to change year</span><a href="#captures">All years ↓</a></div>
+      </div>
+      <div id="cards"></div>
+      <section id="captures" class="years"><h2>Homepage captures by year</h2><p class="quiet">Choose a year to open the records from both networks. Counts include successful HTML captures at the listed homepage addresses.</p><div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div></section>
+    </section>
+  </div>
+  <section class="box"><h2>Before the FreeNets</h2><p>Look up dial-up boards printed in Canadian regional listings in 1985 and 1992.</p><a href="./bbs-directory/">Explore the historical BBS directory</a></section>
+<section id="milestones" class="box"><h2>Documented milestones</h2><div id="history"></div></section>
+<section class="box"><h2>Explore another historic domain</h2><p>Prepare links locally. The domain is sent to the selected tool or Internet Archive only when you open its link.</p><form id="other-domain" class="controls"><label class="grow">Domain<input id="host" required maxlength="253" placeholder="example.ca"></label><button>Prepare archive links</button></form><p id="custom-result" role="status"></p></section><details><summary>Which homepages and dates are covered?</summary><p id="scope"></p><p>Internet Archive’s CDX index lists preserved responses. Several captures can have identical content. Each year shows successful HTML captures and the number of distinct content digests. A blank year in a retrieved index means no qualifying response was returned at the selected addresses. A network with no index is labelled unavailable, not zero. Commercial collections have explicit end years so a reused domain does not silently become evidence about its earlier service. A network could have operated under other paths or hostnames.</p><p>For selected captures the tool retrieves the archived HTML, displays its page title, and checks for a short list of service names in its visible text. Missing terms and unavailable text leave the services unverified. Historical milestones link to contemporary or first-party documentation. Nearest capture links select the closest saved year-edge response to January 1 of the milestone year. They do not claim the page was captured on the event date. Old domains are opened through the archive, never as live retired sites.</p><p><a href="https://web.archive.org/">Internet Archive Wayback Machine</a></p></details><noscript>Enable JavaScript to use the explorer. The original source links above remain available.</noscript></main><footer><p><a href="#main">Back to the explorer ↑</a> · <a href="https://coolcode.ca/report/?tool=freenet-echo" referrerpolicy="no-referrer">Report an issue</a></p></footer>
 </body></html>
